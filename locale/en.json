@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MiniMax dictation",
+    "description": "Makes DSH's built-in voice input use MiniMax ASR (model asr-1.0) for cloud recognition. It reads the existing MINIMAX_CN_API_KEY credential, sends the complete recording to MiniMax, and is billed by audio duration to your MiniMax account. The default recognizer becomes minimax-asr and it is first in the automatic order; DeepSeek cloud and local SenseVoice remain selectable in the dictation settings."
+  }
+}

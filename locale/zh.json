@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MiniMax 语音听写",
+    "description": "把 DSH 内置语音输入（听写）的云端识别换成 MiniMax ASR（模型 asr-1.0）。使用现有的 MINIMAX_CN_API_KEY 凭据，把完整录音发送给 MiniMax，按音频时长计入你的 MiniMax 账户。默认识别器设为 minimax-asr，自动顺序里也把它排在第一位；仍可在听写设置里选回 DeepSeek 云端或本地 SenseVoice。"
+  }
+}

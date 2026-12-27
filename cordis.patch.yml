@@ -1,0 +1,11 @@
+# Use MiniMax cloud recognition for DeepSeek Harness voice input (dictation).
+- insert:
+    - id: minimax-asr
+      name: '@local/dsh-minimax-asr-provider'
+      config:
+        model: asr-1.0
+- id: speech-to-text
+  config:
+    defaultProvider: minimax-asr
+    autoOrder: [minimax-asr, deepseek-asr, sensevoice-local]
+    language: auto
