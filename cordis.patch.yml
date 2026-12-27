@@ -1,7 +1,7 @@
 # Use MiniMax cloud recognition for DeepSeek Harness voice input (dictation).
 - insert:
     - id: minimax-asr
-      name: '@local/dsh-minimax-asr-provider'
+      name: 'dsh-minimax-asr-provider'
       config:
         model: asr-1.0
 - id: speech-to-text

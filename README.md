@@ -14,6 +14,26 @@ dsh plugin --profile <profile> add github:lianglitong/dsh-minimax-asr-provider
 
 安装前先在 DSH 凭据库中配置 `MINIMAX_CN_API_KEY`（或在启动环境里导出同名变量）。启用后，DSH 内置听写的默认识别提供方会改为本插件；停用后回退到原有配置。
 
+## 配套插件：三个插件一起用
+
+本插件是「MiniMax 语音套件」里的语音识别环节：把 DSH 内置的 **语音输入（听写）** 接到 MiniMax 云端 ASR。同一个套件里还有另外两个仓库，分别负责语音合成和连续语音对话：
+
+| 插件 | 负责什么 | 在什么时候被用到 |
+| --- | --- | --- |
+| [dsh-minimax-voice-chat](https://github.com/lianglitong/dsh-minimax-voice-chat) | 连续语音对话控制器：快捷键或唤醒词进入，自动录音、停顿后发送，等待回复时插话，朗读时开口打断，读完自动继续听 | 想用语音一句接一句地聊天时开启；它复用本插件转写录音 |
+| **dsh-minimax-asr-provider**（本仓库） | 在 DSH 内置语音输入（听写）上注册 MiniMax 云端识别提供方 `minimax-asr`（模型 `asr-1.0`），把录音转写成文字 | 点输入框的麦克风听写，以及连续对话收听到每一段语音时都用它 |
+| [dsh-minimax-read-aloud](https://github.com/lianglitong/dsh-minimax-read-aloud) | 在 DSH 内置朗读上注册 MiniMax 云端语音合成提供方 `minimax-tts`（默认模型 `speech-2.8-hd`，内置 64 个中文音色），把回复读出来 | 点「朗读」按钮、使用选区朗读，以及连续对话朗读回复时都走它 |
+
+三个插件共用 DSH 凭据库里的同一个 `MINIMAX_CN_API_KEY`，不用为每个插件重复填 Key。只装本插件也可以：DSH 自带的麦克风听写会直接改用 MiniMax；再配上另外两个，就是完整的 MiniMax 连续语音对话。
+
+全套安装：
+
+```sh
+dsh plugin --profile <profile> add github:lianglitong/dsh-minimax-asr-provider
+dsh plugin --profile <profile> add github:lianglitong/dsh-minimax-read-aloud
+dsh plugin --profile <profile> add github:lianglitong/dsh-minimax-voice-chat
+```
+
 ## 功能
 
 - 注册 `minimax-asr` 到 DSH 的 `ctx.speechToText`，使用 MiniMax `asr-1.0` 模型。

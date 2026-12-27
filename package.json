@@ -1,9 +1,29 @@
 {
-  "name": "@local/dsh-minimax-asr-provider",
+  "name": "dsh-minimax-asr-provider",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "description": "MiniMax cloud speech recognition provider for DeepSeek Harness voice input.",
+  "license": "MIT",
+  "author": "lianglitong",
+  "homepage": "https://github.com/lianglitong/dsh-minimax-asr-provider#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianglitong/dsh-minimax-asr-provider.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lianglitong/dsh-minimax-asr-provider/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "minimax",
+    "speech",
+    "speech-to-text",
+    "asr"
+  ],
+  "engines": {
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
+  },
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
@@ -14,7 +34,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "assets"
   ],
   "dsh": {
     "bundle": {
